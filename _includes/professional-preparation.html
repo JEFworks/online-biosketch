@@ -1,0 +1,36 @@
+{% assign education-training = site.data.data.education-training %}
+{% if education-training %}
+<section class="section education-training-section">
+
+  <h2 class="section-title nih-section-title">
+    Education/Training
+  </h2>
+
+  <table class="nih-education-table">
+    <thead>
+      <tr>
+        <th>Institution and Location</th>
+        <th>Degree (if applicable)</th>
+        <th>Start Date<br/>MM/YYYY</th>
+        <th>Completion Date<br/>MM/YYYY</th>
+        <th>Field of Study</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in education-training.info %}
+      <tr>
+        <td>
+          {% if item.institution %}{{ item.institution }}{% endif %}
+          {% if item.location %}{% if item.institution %}<br/>{% endif %}{{ item.location }}{% endif %}
+        </td>
+        <td>{% if item.degree %}{{ item.degree }}{% endif %}</td>
+        <td>{% if item.start-date %}{{ item.start-date }}{% endif %}</td>
+        <td>{% if item.completion-date %}{{ item.completion-date }}{% endif %}</td>
+        <td>{% if item.field-of-study %}{{ item.field-of-study }}{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+</section><!--//section-->
+{% endif %}

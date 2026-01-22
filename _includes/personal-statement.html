@@ -1,0 +1,14 @@
+{% assign personal-statement = site.data.data.personal-statement %}
+{% if personal-statement %}
+<section class="section personal-statement-section">
+
+  <h2 class="section-title nih-section-title">
+    A. Personal Statement
+  </h2>
+
+  <div class="personal-statement-content">
+    {{ personal-statement.content | markdownify }}
+  </div><!--//personal-statement-content-->
+    
+</section><!--//section-->
+{% endif %}

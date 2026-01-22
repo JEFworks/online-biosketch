@@ -1,0 +1,78 @@
+@media print {
+  @page {
+    size: letter;
+    margin: 0.5in;
+  }
+  body {
+    font-size: 11pt;
+    background-color: white;
+    padding: 0;
+    color: #000000;
+    font-family: "Times New Roman", "Times", serif;
+  }
+  .wrapper {
+    max-width: 100%;
+    background: #ffffff;
+    padding: 0;
+  }
+
+  .main-wrapper {
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .main-wrapper .time {
+    color: #000000 !important;
+  }
+
+  .section-title {
+    color: #000000 !important;
+    border-bottom-color: #000000 !important;
+  }
+
+  .nih-education-table,
+  .nih-scholastic-table {
+    border: 1px solid #000000 !important;
+    th, td {
+      border: 1px solid #000000 !important;
+      color: #000000 !important;
+      background-color: #ffffff !important;
+    }
+  }
+
+  .sidebar-wrapper {
+    display: none;
+  }
+
+  .remove-container.container-block {
+    display: none;
+  }
+
+  footer {
+    display: block;
+    color: #000000;
+  }
+
+  .skillset,
+  .container-block {
+    break-inside: avoid;
+  }
+
+  /* Hide buttons when printing */
+  .print-button,
+  .pdf-button,
+  .d-print-none {
+    display: none !important;
+  }
+
+  /* Ensure all text is black for printing */
+  * {
+    color: #000000 !important;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: underline;
+  }
+}

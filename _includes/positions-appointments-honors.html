@@ -1,0 +1,42 @@
+{% assign positions-honors = site.data.data.positions-appointments-honors %}
+{% if positions-honors %}
+<section class="section positions-appointments-honors-section">
+
+  <h2 class="section-title nih-section-title">
+    B. Positions, Scientific Appointments, and Honors
+  </h2>
+
+  {% if positions-honors.positions-appointments %}
+  <div class="positions-appointments-subsection">
+    <h3 class="subsection-title">Positions and Scientific Appointments</h3>
+    {% for item in positions-honors.positions-appointments.items %}
+    <div class="item">
+      <div class="entry">
+        <span class="year-range">
+          {% if item.year-end == "Present" %}{{ item.year-start }} – Present{% else %}{{ item.year-start }} – {{ item.year-end }}{% endif %}:
+        </span>
+        <span class="description">{{ item.description }}</span>
+      </div>
+    </div><!--//item-->
+    {% endfor %}
+  </div><!--//positions-appointments-subsection-->
+  {% endif %}
+
+  {% if positions-honors.honors %}
+  <div class="honors-subsection">
+    <h3 class="subsection-title">Honors</h3>
+    {% for item in positions-honors.honors.items %}
+    <div class="item">
+      <div class="entry">
+        <span class="year-range">
+          {% if item.year-end %}{{ item.year-start }} – {{ item.year-end }}{% else %}{{ item.year }}{% endif %}:
+        </span>
+        <span class="description">{{ item.description }}</span>
+      </div>
+    </div><!--//item-->
+    {% endfor %}
+  </div><!--//honors-subsection-->
+  {% endif %}
+
+</section><!--//section-->
+{% endif %}

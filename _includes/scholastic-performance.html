@@ -1,0 +1,103 @@
+{% assign scholastic = site.data.data.scholastic-performance %}
+{% if scholastic %}
+<section class="section scholastic-performance-section">
+
+  <h2 class="section-title nih-section-title">
+    D. Scholastic Performance
+  </h2>
+
+  {% if scholastic.institutions %}
+    {% for institution_data in scholastic.institutions %}
+      {% if institution_data.institution %}
+      <p class="institution-name">{{ institution_data.institution }}</p>
+      {% endif %}
+
+      {% if institution_data.courses %}
+      <table class="nih-scholastic-table">
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Course Title</th>
+            <th>Grade</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for course in institution_data.courses %}
+          <tr>
+            <td>{% if course.year %}{{ course.year }}{% endif %}</td>
+            <td>{% if course.course-title %}{{ course.course-title }}{% endif %}</td>
+            <td>{% if course.grade %}{{ course.grade }}{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+      
+      {% unless forloop.last %}
+      <div class="institution-spacer"></div>
+      {% endunless %}
+    {% endfor %}
+  {% elsif scholastic.institution %}
+    {# Backward compatibility: support old single-institution format #}
+    <p class="institution-name">{{ scholastic.institution }}</p>
+    <table class="nih-scholastic-table">
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>Course Title</th>
+          <th>Grade</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for course in scholastic.courses %}
+        <tr>
+          <td>{% if course.year %}{{ course.year }}{% endif %}</td>
+          <td>{% if course.course-title %}{{ course.course-title }}{% endif %}</td>
+          <td>{% if course.grade %}{{ course.grade }}{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+
+
+  {% if scholastic.standardized-tests %}
+  <div class="standardized-tests-subsection">
+    {% if scholastic.standardized-tests.sat %}
+    <div class="test-score-item">
+      <strong>SAT:</strong> 
+      {% if scholastic.standardized-tests.sat.verbal %}Verbal {{ scholastic.standardized-tests.sat.verbal }}{% endif %}{% if scholastic.standardized-tests.sat.verbal and scholastic.standardized-tests.sat.math %}, {% endif %}
+      {% if scholastic.standardized-tests.sat.math %}Math {{ scholastic.standardized-tests.sat.math }}{% endif %}{% if scholastic.standardized-tests.sat.writing and (scholastic.standardized-tests.sat.verbal or scholastic.standardized-tests.sat.math) %}, {% endif %}
+      {% if scholastic.standardized-tests.sat.writing %}Writing {{ scholastic.standardized-tests.sat.writing }}{% endif %}
+    </div>
+    {% endif %}
+    
+    {% if scholastic.standardized-tests.gre %}
+    <div class="test-score-item">
+      <strong>GRE:</strong> 
+      {% if scholastic.standardized-tests.gre.verbal %}Verbal {{ scholastic.standardized-tests.gre.verbal }}{% endif %}{% if scholastic.standardized-tests.gre.verbal and scholastic.standardized-tests.gre.quantitative %}, {% endif %}
+      {% if scholastic.standardized-tests.gre.quantitative %}Quantitative {{ scholastic.standardized-tests.gre.quantitative }}{% endif %}{% if scholastic.standardized-tests.gre.analytical-writing and (scholastic.standardized-tests.gre.verbal or scholastic.standardized-tests.gre.quantitative) %}, {% endif %}
+      {% if scholastic.standardized-tests.gre.analytical-writing %}Analytical Writing {{ scholastic.standardized-tests.gre.analytical-writing }}{% endif %}
+    </div>
+    {% endif %}
+    
+    {% if scholastic.standardized-tests.mcat %}
+    <div class="test-score-item">
+      <strong>MCAT:</strong> 
+      {% if scholastic.standardized-tests.mcat.total %}Total {{ scholastic.standardized-tests.mcat.total }}{% endif %}{% if scholastic.standardized-tests.mcat.total and scholastic.standardized-tests.mcat.breakdown %} ({% endif %}
+      {% if scholastic.standardized-tests.mcat.breakdown %}{{ scholastic.standardized-tests.mcat.breakdown }}{% endif %}{% if scholastic.standardized-tests.mcat.total and scholastic.standardized-tests.mcat.breakdown %}){% endif %}
+    </div>
+    {% endif %}
+    
+    {% if scholastic.standardized-tests.toefl %}
+    <div class="test-score-item">
+      <strong>TOEFL:</strong> 
+      {% if scholastic.standardized-tests.toefl.total %}Total {{ scholastic.standardized-tests.toefl.total }}{% endif %}{% if scholastic.standardized-tests.toefl.total and scholastic.standardized-tests.toefl.breakdown %} ({% endif %}
+      {% if scholastic.standardized-tests.toefl.breakdown %}{{ scholastic.standardized-tests.toefl.breakdown }}{% endif %}{% if scholastic.standardized-tests.toefl.total and scholastic.standardized-tests.toefl.breakdown %}){% endif %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+</section><!--//section-->
+{% endif %}

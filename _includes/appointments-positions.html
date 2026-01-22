@@ -1,0 +1,31 @@
+{% assign appointments-positions = site.data.data.appointments-positions %}
+{% if appointments-positions %}
+<section class="section appointments-positions-section">
+
+  <h2 class="section-title nih-section-title">
+    {{ appointments-positions.title }}
+  </h2>
+
+  {% for appointment in appointments-positions.info %}
+  <div class="item">
+    <div class="meta">
+      <div class="upper-row">
+        <div class="position-title">
+          {% if appointment.title %}{{ appointment.title }}{% endif %}
+        </div>
+        {% if appointment.year-start %}
+        <div class="time">
+          {% if appointment.year-end and appointment.year-end != "Present" %}{{ appointment.year-start }}–{{ appointment.year-end }}{% else %}{{ appointment.year-start }}–Present{% endif %}
+        </div>
+        {% endif %}
+      </div><!--//upper-row-->
+      <div class="organization-location">
+        {% if appointment.organization %}{{ appointment.organization }}{% endif %}
+        {% if appointment.location %}{% if appointment.organization %}, {% endif %}{{ appointment.location }}{% endif %}
+      </div>
+    </div><!--//meta-->
+  </div><!--//item-->
+  {% endfor %}
+
+</section><!--//section-->
+{% endif %}

@@ -1,0 +1,35 @@
+{% assign contributions = site.data.data.contributions-to-science %}
+{% if contributions %}
+<section class="section contributions-section">
+
+  <h2 class="section-title nih-section-title">
+    C. Contributions to Science
+  </h2>
+
+  {% for contribution in contributions.info %}
+  <div class="item contribution-item">
+    {% if contribution.title %}
+    <h3 class="contribution-number-title">{{ forloop.index }}. {{ contribution.title }}:</h3>
+    {% endif %}
+    {% if contribution.description %}
+    <div class="contribution-description">
+      {{ contribution.description | markdownify }}
+    </div><!--//contribution-description-->
+    {% endif %}
+    {% if contribution.publications-presentations %}
+    <div class="publications-presentations">
+      <strong>{{ contribution.publications-presentations.title }}</strong>
+      <ul class="publication-list">
+        {% for pub in contribution.publications-presentations.items %}
+        <li class="publication-item">
+          {{ pub.citation }}
+        </li><!--//publication-item-->
+        {% endfor %}
+      </ul>
+    </div><!--//publications-presentations-->
+    {% endif %}
+  </div><!--//contribution-item-->
+  {% endfor %}
+
+</section><!--//section-->
+{% endif %}

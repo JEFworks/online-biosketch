@@ -1,0 +1,36 @@
+{% assign products = site.data.data.products %}
+{% if products %}
+<section class="section products-section">
+
+  <h2 class="section-title nih-section-title">
+    {{ products.title }}
+  </h2>
+
+  {% if products.related-to-project %}
+  <div class="products-subsection">
+    <h3 class="subsection-title">{{ products.related-to-project.title }}</h3>
+    {% for product in products.related-to-project.items %}
+    <div class="item">
+      <div class="product-citation">
+        {% if product.authors %}{{ product.authors }}. {% endif %}{% if product.year %}({{ product.year }}). {% endif %}{% if product.title %}<em>{{ product.title }}</em>. {% endif %}{% if product.journal %}{{ product.journal }}{% endif %}{% if product.volume %}, {{ product.volume }}{% endif %}{% if product.pages %}: {{ product.pages }}{% endif %}{% if product.doi %}. DOI: {{ product.doi }}{% endif %}
+      </div>
+    </div><!--//item-->
+    {% endfor %}
+  </div><!--//products-subsection-->
+  {% endif %}
+
+  {% if products.other-significant %}
+  <div class="products-subsection">
+    <h3 class="subsection-title">{{ products.other-significant.title }}</h3>
+    {% for product in products.other-significant.items %}
+    <div class="item">
+      <div class="product-citation">
+        {% if product.authors %}{{ product.authors }}. {% endif %}{% if product.year %}({{ product.year }}). {% endif %}{% if product.title %}<em>{{ product.title }}</em>. {% endif %}{% if product.journal %}{{ product.journal }}{% endif %}{% if product.volume %}, {{ product.volume }}{% endif %}{% if product.pages %}: {{ product.pages }}{% endif %}{% if product.doi %}. DOI: {{ product.doi }}{% endif %}
+      </div>
+    </div><!--//item-->
+    {% endfor %}
+  </div><!--//products-subsection-->
+  {% endif %}
+
+</section><!--//section-->
+{% endif %}

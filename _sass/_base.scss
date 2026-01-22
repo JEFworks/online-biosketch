@@ -1,0 +1,631 @@
+/* ======= Base ======= */
+/* NIH Predoctoral Fellowship Biosketch Theme - Black text on white background */
+
+// Define minimal color variables for compatibility
+$theme-color: #000000;
+$text-color: #000000;
+$text-color-secondary: #000000;
+$text-grey: #000000;
+$smoky-white: #ffffff;
+$heart: #000000;
+
+body {
+  font-family: "Times New Roman", "Times", serif;
+  color: #000000;
+  background: #ffffff;
+  font-size: 11pt;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: bold;
+  color: #000000;
+}
+
+a {
+  color: #000000;
+  text-decoration: underline;
+  &:hover {
+    text-decoration: underline;
+    color: #000000;
+  }
+  &:focus {
+    text-decoration: underline;
+  }
+}
+
+p {
+  line-height: 1.15;
+  color: #000000;
+  font-size: 11pt;
+  margin-bottom: 4pt;
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.wrapper {
+  display: block;
+  background: #ffffff;
+  max-width: 8.5in;
+  margin: 0 auto;
+  position: relative;
+  padding: 0.5in;
+  @include box-shadow(none);
+}
+
+// Sidebar removed - NIH biosketches use single column layout
+
+.main-wrapper {
+  display: block;
+  background: #ffffff;
+  padding: 0;
+  width: 100%;
+  .section-title {
+    text-transform: none;
+    font-size: 12pt;
+    font-weight: bold;
+    color: #000000;
+    position: relative;
+    margin-top: 12pt;
+    margin-bottom: 6pt;
+    line-height: 1.15;
+    
+    // Remove icon styling for NIH sections
+    .fa-stack {
+      display: none;
+    }
+  }
+  
+  .nih-section-title {
+    // Formal NIH biosketch style
+    text-transform: none;
+    font-size: 12pt;
+    font-weight: bold;
+    color: #000000;
+    margin-top: 12pt;
+    margin-bottom: 6pt;
+    line-height: 1.15;
+    .fa-stack {
+      display: none;
+    }
+  }
+  .section {
+    margin-bottom: 12pt;
+    page-break-inside: avoid;
+  }
+
+  .experiences-section,
+  .recommendations-section,
+  .educations-section,
+  .identifying-info-section,
+  .professional-preparation-section,
+  .education-training-section,
+  .appointments-positions-section,
+  .products-section,
+  .personal-statement-section,
+  .honors-section,
+  .positions-appointments-honors-section,
+  .contributions-section,
+  .scholastic-performance-section {
+    .item {
+      margin-bottom: 6pt;
+    }
+  }
+
+  // NIH Biosketch specific styles
+  .identifying-info-section {
+    margin-bottom: 12pt;
+    margin-top: 0;
+    .identifying-info-content {
+      font-size: 12pt;
+      line-height: 1.15;
+      .info-line {
+        font-size: 12pt;
+        color: #000000;
+        margin-bottom: 4pt;
+        margin-top: 0;
+        line-height: 1.15;
+        strong {
+          font-weight: bold;
+        }
+      }
+    }
+  }
+
+  .education-training-section {
+    .table-instructions {
+      font-size: 11pt;
+      color: #000000;
+      font-style: italic;
+      margin-bottom: 6pt;
+      margin-top: 0;
+      line-height: 1.15;
+    }
+
+    .nih-education-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #000000;
+      font-size: 11pt;
+      color: #000000;
+      margin-bottom: 0;
+      margin-top: 0;
+
+      th {
+        border: 1px solid #000000;
+        padding: 6pt;
+        background-color: #ffffff;
+        font-weight: bold;
+        text-align: center;
+        vertical-align: top;
+        line-height: 1.15;
+        font-size: 11pt;
+      }
+
+      td {
+        border: 1px solid #000000;
+        padding: 6pt;
+        background-color: #ffffff;
+        vertical-align: top;
+        line-height: 1.15;
+        font-size: 11pt;
+        text-align: center;
+      }
+
+      tbody tr:nth-child(even) {
+        background-color: #ffffff;
+      }
+    }
+  }
+
+  .professional-preparation-section,
+  .appointments-positions-section {
+    .degree-field,
+    .position-title {
+      color: #000000;
+      font-size: 11pt;
+      margin-top: 0;
+      margin-bottom: 0;
+      font-weight: normal;
+    }
+    .institution-location,
+    .organization-location {
+      margin-bottom: 4pt;
+      color: #000000;
+      font-size: 11pt;
+      line-height: 1.15;
+    }
+  }
+
+  .products-section {
+    .products-subsection {
+      margin-bottom: 12pt;
+      margin-top: 0;
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+    .subsection-title {
+      font-size: 11pt;
+      font-weight: bold;
+      color: #000000;
+      margin-top: 0;
+      margin-bottom: 6pt;
+      line-height: 1.15;
+    }
+    .product-citation {
+      color: #000000;
+      font-size: 11pt;
+      line-height: 1.15;
+      margin-bottom: 4pt;
+      margin-top: 0;
+      em {
+        font-style: italic;
+      }
+    }
+  }
+
+  .personal-statement-section {
+    .personal-statement-content {
+      color: #000000;
+      font-size: 11pt;
+      line-height: 1.15;
+      margin-top: 0;
+      p {
+        margin-bottom: 4pt;
+        font-size: 11pt;
+        line-height: 1.15;
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+
+  .honors-section {
+    .honor-entry {
+      color: #000000;
+      font-size: 11pt;
+      line-height: 1.15;
+      margin-bottom: 4pt;
+      padding-left: 0;
+    }
+  }
+
+  .positions-appointments-honors-section {
+    .positions-appointments-subsection,
+    .honors-subsection {
+      margin-bottom: 12pt;
+      margin-top: 0;
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+    .subsection-title {
+      font-size: 11pt;
+      font-weight: bold;
+      color: #000000;
+      margin-top: 0;
+      margin-bottom: 6pt;
+      line-height: 1.15;
+    }
+    .entry {
+      font-size: 11pt;
+      color: #000000;
+      line-height: 1.15;
+      margin-bottom: 4pt;
+      margin-top: 0;
+      display: table;
+      width: 100%;
+      .year-range {
+        font-weight: normal;
+        display: table-cell;
+        width: 120pt;
+        vertical-align: top;
+        white-space: nowrap;
+      }
+      .description {
+        display: table-cell;
+        vertical-align: top;
+      }
+    }
+  }
+
+  .contributions-section {
+    .contribution-item {
+      margin-bottom: 12pt;
+      margin-top: 0;
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+    .contribution-number-title {
+      font-size: 11pt;
+      font-weight: bold;
+      color: #000000;
+      margin-top: 0;
+      margin-bottom: 4pt;
+      line-height: 1.15;
+    }
+    .contribution-description {
+      color: #000000;
+      font-size: 11pt;
+      line-height: 1.15;
+      margin-bottom: 6pt;
+      margin-top: 0;
+      margin-left: 0;
+      strong {
+        font-weight: bold;
+      }
+      p {
+        margin-bottom: 4pt;
+        margin-top: 0;
+        margin-left: 0;
+        font-size: 11pt;
+        line-height: 1.15;
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+    .publications-presentations {
+      font-size: 11pt;
+      color: #000000;
+      margin-top: 6pt;
+      margin-bottom: 0;
+      margin-left: 0;
+      line-height: 1.15;
+      strong {
+        font-weight: bold;
+        color: #000000;
+      }
+      .publication-list {
+        list-style: none;
+        padding-left: 0;
+        margin-top: 4pt;
+        margin-bottom: 0;
+      }
+      .publication-item {
+        margin-bottom: 4pt;
+        margin-top: 0;
+        line-height: 1.15;
+        font-size: 11pt;
+        list-style: none;
+        position: relative;
+        padding-left: 12pt;
+        &:before {
+          content: "-";
+          position: absolute;
+          left: 0;
+        }
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+
+  .scholastic-performance-section {
+    .standardized-tests-subsection {
+      margin-bottom: 12pt;
+      margin-top: 0;
+    }
+
+    .test-score-item {
+      font-size: 11pt;
+      color: #000000;
+      line-height: 1.15;
+      margin-bottom: 4pt;
+      margin-top: 0;
+      strong {
+        font-weight: bold;
+      }
+    }
+
+    .institution-name {
+      font-size: 11pt;
+      color: #000000;
+      font-weight: bold;
+      margin-bottom: 6pt;
+      margin-top: 0;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .institution-spacer {
+      margin-bottom: 12pt;
+      margin-top: 12pt;
+    }
+
+    .nih-scholastic-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #000000;
+      font-size: 11pt;
+      color: #000000;
+      margin-bottom: 12pt;
+      margin-top: 0;
+
+      th {
+        border: 1px solid #000000;
+        padding: 6pt;
+        background-color: #ffffff;
+        font-weight: bold;
+        text-align: center;
+        vertical-align: top;
+        line-height: 1.15;
+        font-size: 11pt;
+        &:first-child {
+          width: 15%;
+        }
+        &:last-child {
+          width: 15%;
+        }
+      }
+
+      td {
+        border: 1px solid #000000;
+        padding: 6pt;
+        background-color: #ffffff;
+        vertical-align: top;
+        line-height: 1.15;
+        font-size: 11pt;
+        text-align: center;
+      }
+
+      tbody tr:nth-child(even) {
+        background-color: #ffffff;
+      }
+    }
+  }
+
+  .upper-row,
+  .second-upper-row {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2pt;
+    display: flex;
+  }
+  .job-title,
+  .degree,
+  .cert-title,
+  .recommendation-person {
+    color: #000000;
+    font-size: 11pt;
+    margin-top: 0;
+    margin-bottom: 0;
+    font-weight: normal;
+    flex: 75%;
+  }
+
+  .time,
+  .cert-url {
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: #000000;
+    flex: 25%;
+    font-size: 11pt;
+  }
+  .company,
+  .recommendation-role,
+  .university,
+  .cert-org {
+    margin-bottom: 4pt;
+    color: #000000;
+    font-size: 11pt;
+  }
+
+  .project-title {
+    font-size: 11pt;
+    font-weight: normal;
+    margin-top: 0;
+    margin-bottom: 4pt;
+    color: #000000;
+  }
+  .projects-section {
+    .intro {
+      margin-bottom: 12pt;
+    }
+    .item {
+      margin-bottom: 6pt;
+    }
+  }
+  .oss-section {
+    .intro {
+      margin-bottom: 12pt;
+    }
+    .item {
+      margin-bottom: 6pt;
+    }
+  }
+
+  .publication-title {
+    font-size: 11pt;
+    font-weight: normal;
+    color: #000000;
+    margin-bottom: 2pt;
+  }
+  .publication-authors {
+    font-style: italic;
+    color: #000000;
+    margin-bottom: 2pt;
+  }
+  .publications-section {
+    .intro {
+      margin-bottom: 12pt;
+    }
+    .item {
+      margin-bottom: 6pt;
+    }
+  }
+}
+
+.skillset {
+  .item {
+    margin-bottom: 6pt;
+    overflow: hidden;
+  }
+  .level-title {
+    font-size: 11pt;
+    margin-top: 0;
+    margin-bottom: 4pt;
+    color: #000000;
+  }
+  .level-bar {
+    height: 12px;
+    background: #e0e0e0;
+    border: 1px solid #000000;
+  }
+  .level-bar-inner {
+    height: 12px;
+    background: #000000;
+  }
+}
+
+.footer {
+  padding-top: 12pt;
+  .copyright {
+    line-height: 1.15;
+    color: #000000;
+    font-size: 10pt;
+    text-align: center;
+  }
+}
+
+.print-button {
+  position: fixed;
+  top: 20px;
+  right: 120px;
+  z-index: 1000;
+  background: #000000;
+  color: #ffffff;
+  padding: 8px 15px;
+  border-radius: 0;
+  border: 1px solid #000000;
+  cursor: pointer;
+  font-size: 12px;
+  box-shadow: none;
+  transition: none;
+  font-family: Arial, sans-serif;
+
+  &:hover {
+    background: #333333;
+    transform: none;
+    box-shadow: none;
+  }
+
+  &:active {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .fas {
+    margin-right: 5px;
+  }
+}
+
+.pdf-button {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: #000000;
+  color: #ffffff;
+  padding: 8px 15px;
+  border-radius: 0;
+  border: 1px solid #000000;
+  cursor: pointer;
+  font-size: 12px;
+  box-shadow: none;
+  transition: none;
+  font-family: Arial, sans-serif;
+
+  &:hover {
+    background: #333333;
+    transform: none;
+    box-shadow: none;
+  }
+
+  &:active {
+    transform: none;
+    box-shadow: none;
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  .fas {
+    margin-right: 5px;
+  }
+}

@@ -1,0 +1,18 @@
+{% assign honors = site.data.data.honors %}
+{% if honors %}
+<section class="section honors-section">
+
+  <h2 class="section-title nih-section-title">
+    {{ honors.title }}
+  </h2>
+
+  {% for honor in honors.info %}
+  <div class="item">
+    <div class="honor-entry">
+      {% if honor.year %}{{ honor.year }}{% endif %}{% if honor.year and honor.title %} – {% endif %}{% if honor.title %}{{ honor.title }}{% endif %}{% if honor.organization %}{% if honor.year or honor.title %}, {% endif %}{{ honor.organization }}{% endif %}
+    </div>
+  </div><!--//item-->
+  {% endfor %}
+
+</section><!--//section-->
+{% endif %}

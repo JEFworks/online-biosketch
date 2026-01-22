@@ -1,0 +1,30 @@
+{% assign identifying-info = site.data.data.identifying-info %}
+{% assign contact = site.data.data.contact %}
+{% if identifying-info or contact %}
+<section class="section identifying-info-section">
+
+  <div class="identifying-info-content">
+    {% if identifying-info.name %}
+    <div class="info-line">
+      <strong>Name:</strong> {{ identifying-info.name }}
+    </div>
+    {% endif %}
+    {% if identifying-info.orcid %}
+    <div class="info-line">
+      <strong>ORCID:</strong> {{ identifying-info.orcid }}
+    </div>
+    {% endif %}
+    {% if identifying-info.position-title %}
+    <div class="info-line">
+      <strong>Position Title:</strong> {{ identifying-info.position-title }}
+    </div>
+    {% endif %}
+    {% if contact.email %}
+    <div class="info-line">
+      <strong>Email:</strong> {{ contact.email }}
+    </div>
+    {% endif %}
+  </div>
+    
+</section><!--//section-->
+{% endif %}
